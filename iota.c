@@ -64,7 +64,8 @@ D(x, y, p, e) {
 }
 
 main() {
-	F ;strtok(gets(c)," ");fflush(i=0)) { // Loop, grabbing input and flushing output.
+	F ;gets(c);fflush(i=0)) { // Loop, grabbing input and flushing output.
+		strtok(c," ") // Not in the loop condition, as it returns NULL for an empty line.
 		Z"uci",4)) puts("id name i\nid author D\nuciok") // Reply to 'uci'.
 		Z"i",1)) puts("readyok") // Reply to 'isready'.
 		Z"g",1)) // Go command. Make a move and print it.
