@@ -5,7 +5,7 @@
 
 c[9], // Input word, four characters per int, so a move such as e2e4 is one int.
 *T=L"A??DGCL@BY@LC3Ĳıĳ23Ĳ2İĴȱȳ2", // Step list indices (types 0-4 and 7), overlapping board setup data (from 5), then step lists (subtract 50).
-B[99999], // Indexed by the text of a square: file+rank*256. Off-board is 0 and empty is 1.
+B['~~'], // Indexed by the text of a square: file+rank*256. Off-board is 0 and empty is 1.
 E, S, G;
 
 D(e) {
@@ -55,7 +55,7 @@ main() {
 		I *c=='icu') puts("id name i\nid author D\nuciok") // Reply to 'uci'.
 		I *c=='ersi') puts("readyok") // Reply to 'isready'.
 		I *c>18e8) for(E=64;E--;) // Reset board to start position on 'startpos'.
-			B[E+E/8*248+12641]= E+16&32 ? 1 : (E/8%7 ? 207 : T[E%56+5])-(S=~E&32);
+			B[E+E/8*248+'1a']= E+16&32 ? 1 : (E/8%7 ? 207 : T[E%56+5])-(S=~E&32);
 		D(E); // Try every word as a move.
 	}
 }
