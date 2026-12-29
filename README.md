@@ -43,3 +43,17 @@ reply, however rare the position. A bug here is still just a bug, but it is
 one to be fixed, not one to be budgeted for. What iota does not promise is to
 play *well*. It makes the first legal move it finds, and usually fails to beat
 even an opponent moving at random.
+
+## What counts as size/source code?
+It's all arbitrary really isn't it? But here's my take.
+
+Size is measured in characters of source, so it matters what may be left out of
+it. A compiler flag may say *how* to read the source, but not *what the program
+is*. For example passing code or data in via `-D` or `-include` is not allowed,
+as this simply moves part of the program onto the command line. Nor is linking
+with anything beyond the standard C library.
+
+More precisely, iota must build with a mainstream compiler, using at most a flag
+to select the C standard, plus optimisation and warning flags which are not
+needed for correctness. A plain `gcc iota.c` is enough for gcc 13. Compilers
+which reject older C by default need `-std=gnu89`.
