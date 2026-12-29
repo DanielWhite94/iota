@@ -10,9 +10,9 @@ char c[99],
 B[137], E, S, i;
 
 D(x, y, e) {
-	int f=128,t, j, d, m, v, b
+	int f=128,t, j, d=0, m, v, b
 	F ;f--;) { // Loop over squares looking for pieces.
-		F j=T[(m=B[f])&7]-51,d=0;d=d>0 ? -d : T[j++]-51;) { // Loop over move steps for this piece.
+		F j=T[(m=B[f])&7]-51;d=d>0 ? -d : T[j++]-51;) { // Loop over move steps for this piece.
 			F t=f;m&S;) { // Loop over destination squares in this direction.
 				// Illegal square or friendly capture?
 				t+=d
@@ -40,7 +40,7 @@ D(x, y, e) {
 
 				// Looking to make a move? (if our own move, make sure does not leave us in check)
 				I x-998 ? t==y & f==x : D(8,0,9) &&
-					printf("bestmove %c%i%c%i%c\n", f%16+97, f/16+1, t%16+97, t/16+1, B[t]-m&7?98:9))
+					printf("bestmove %c%i%c%i%c\n", f%8+97, f/16+1, t%8+97, t/16+1, B[t]-m&7?98:9))
 					R E= m>>7 ? f+t>>1 : 9; // Set ep-target square if double pawn move.
 
 				// Undo move.
@@ -51,7 +51,7 @@ D(x, y, e) {
 
 				// Hit a piece or non-slider?
 				// Also check for special cases of double initial pawn move or castling.
-				I (v | m&8) && (f-x | t+d-y) && (m<128 | t^f^48) K
+				I (v | m&8) * (f-x | t+d-y) * (m<128 | t^f^48) K
 			}
 		}
 	}
