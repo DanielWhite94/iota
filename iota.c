@@ -9,7 +9,7 @@ char c[99],
 
 B[137], E, S, i;
 
-D(x, y, p, e) {
+D(x, y, e) {
 	int f=128,t, j, d, m, v, b
 	F ;f--;) { // Loop over squares looking for pieces.
 		F j=T[(m=B[f])&7]-51,d=0;d=d>0 ? -d : T[j++]-51;) { // Loop over move steps for this piece.
@@ -35,13 +35,13 @@ D(x, y, p, e) {
 				B[t]=m%128;
 				B[f]=B[b]=0 // If en-passent capture, remove victim pawn.
 				I m%8>6 & t%112<8)
-					B[t]=p%14|S // Promotion.
+					B[t]=c[4]%14|S // Promotion.
 				I m&16 && t-f-d)
 					B[f+t>>1]=2|S,B[t+d-(d<0)]=0; // If castling also move rook.
 				S^=96
 
 				// Looking to make a move? (if our own move, make sure does not leave us in check)
-				I x-998 ? t==y & f==x : D(8,0,0,9) &&
+				I x-998 ? t==y & f==x : D(8,0,9) &&
 					printf("bestmove %c%i%c%i%c\n", f%16+97, f/16+1, t%16+97, t/16+1, B[t]-m&7?98:9))
 					R E= m>>7 ? f+t>>1 : 9; // Set ep-target square if double pawn move.
 
@@ -70,6 +70,6 @@ main() {
 			A S]=A 48]=A 64]=A 80]=0, // Empty rows.
 			A 16]=E=175, // White pawns.
 			A 96]=207; // Black pawns.
-		D(*c+c[1]*16-881, c[2]+c[3]*16-881, c[4], E); // Try every word as a move.
+		D(*c+c[1]*16-881, c[2]+c[3]*16-881, E); // Try every word as a move.
 	}
 }
