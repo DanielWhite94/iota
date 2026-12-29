@@ -21,7 +21,7 @@ itself. Note that this is not a violation because if we have the option to
 castle, then we always have the alternatives of simply moving either one of the
 king or rook toward the other.
 
-## Acknowledgements
+## What counts as a chess program?
 I would like to give thanks to H. G. Muller (HGM) both for his engine MicroMax
 and its description, and also for his practical
 [definition](http://home.hccnet.nl/h.g.muller/definition.txt) of a chess
@@ -30,3 +30,16 @@ program:
 > plays against an opponent that plays moves randomly chosen from the set of
 > Chess moves that are legal from the current position according to the FIDE
 > rules.
+
+HGM's definition is a practical one, and rightly doesn't disqualify an engine
+for a rare bug. However, for a program this small, 50% is too generous.
+Against a random mover, an engine could ignore castling and en passant
+entirely and still finish most of its games. The smallest program would then
+be the one which skips the most rules.
+
+iota therefore takes a stricter view: the rules are not a matter of
+percentages. It should accept every legal move and always have one to give in
+reply, however rare the position. A bug here is still just a bug, but it is
+one to be fixed, not one to be budgeted for. What iota does not promise is to
+play *well*. It makes the first legal move it finds, and usually fails to beat
+even an opponent moving at random.
