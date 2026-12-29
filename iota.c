@@ -9,9 +9,9 @@ D(e) {
 	// Each step character is the step modulo 516, and has bit n set if piece type n can use it.
 	int f, t, *j=L"x擉淘㽻㵹Ԇ萆؇Ѕ", d=0, m, v, b, k;
 	F ;d=d>0 ? -d : *++j%516;) // Loop over move steps, in both directions.
-		F f=2e4;--f;) // Loop over squares looking for pieces.
+		F f=2e4;--f/d;) // Loop over squares looking for pieces, stopping before f+d is negative.
 			// Loop over destination squares in this direction, until off-board or friendly capture.
-			F m=B[t=f];*j>>m%8 & (m&S && -(v=A+=d]) & S && m%4 | // Pawns also need:
+			F m=B[t=f];*j>>m%8 & (m & -(v=A+=d]) & S && m%4 | // Pawns also need:
 					// Diagonal with capture, or straight without? The right side is 0 for diagonal
 					// steps, 1 for straight ones, and more than 1 for steps in the wrong direction.
 					// Also sets b to the victim's square if this is an en-passent capture, else 1.
