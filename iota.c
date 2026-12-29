@@ -12,10 +12,10 @@ D(e) {
 		F f=2e4;--f;) // Loop over squares looking for pieces.
 			// Loop over destination squares in this direction, until off-board or friendly capture.
 			F m=B[t=f];*j>>m%8 & (m&S && -(v=A+=d]) & S && m%4 | // Pawns also need:
-					d>0==S<17 & // Right direction?
-					// Diagonal with capture, or straight without? (tests the lowest bit)
+					// Diagonal with capture, or straight without? The right side is 0 for diagonal
+					// steps, 1 for straight ones, and more than 1 for steps in the wrong direction.
 					// Also sets b to the victim's square if this is an en-passent capture, else 1.
-					d+(v == (b= m%4 | t-e ? 1 : G)));
+					v == (b= m%4 | t-e ? 1 : G) == (S+1 & d%43));
 
 					// Stop (by clearing the colour bits of m) if we hit a piece or are a non-slider,
 					// except for an unmoved pawn's first step. When reading a move everything may
