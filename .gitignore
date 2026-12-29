@@ -4,5 +4,7 @@
 *.o
 # Executable
 iota
+# Minified source
+iota.min.c
 # Backup files
 *~
