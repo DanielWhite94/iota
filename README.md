@@ -57,3 +57,12 @@ More precisely, iota must build with a mainstream compiler, using at most a flag
 to select the C standard, plus optimisation and warning flags which are not
 needed for correctness. A plain `gcc iota.c` is enough for gcc 13. Compilers
 which reject older C by default need `-std=gnu89`.
+
+## How fast must it be?
+iota must always reply, with a limit on how long that can take, rather than
+merely being very likely to. It must also be quick enough in practice to finish
+a full game at an ordinary time control on ordinary hardware.
+
+So a brute force approach which takes years per move is not allowed, even though
+it would get there eventually. Nor is one which guesses at random until it finds
+a legal move, unless it has a guaranteed fallback.
