@@ -1,7 +1,6 @@
 #define A B[t
 #define F ;for(
 #define I ;if(
-#define K )break;
 #define R return
 
 c[9], // Input word, four characters per int, so a move such as e2e4 is one int.
@@ -13,18 +12,11 @@ D(e) {
 	int f=2e4,t, j, d=0, m, v, b, k
 	F ;--f;) { // Loop over squares looking for pieces.
 		F j=T[(m=B[f])&7]-50;d=d>0 ? -d : T[j++]-50;) { // Loop over move steps for this piece.
-			F t=f;m&S;) { // Loop over destination squares in this direction.
-				// Illegal square or friendly capture?
-				I b=!(v=A+=d]) || v&S K
-
-				// Special pawn logic.
-				I m%8>6)	{
-					I d>0 ^ S<33 | // Bad direction?
-					   !(v-1 | t==e) ^ ~d&1 // Diagonal without capture, or straight with?
-						K
-
-					I t==e) b=G; // Is this an en-passent capture?
-				}
+			// Loop over destination squares in this direction, until off-board or friendly capture.
+			F t=f;m&S && (v=A+=d]) && ~v&S && ~m%8 | // Pawns also need:
+					d>0==S<33 & // Right direction?
+					d+(v<2 & t!=e);) { // Diagonal with capture, or straight without? (tests the lowest bit)
+				b= ~m%8 | t-e ? 0 : G // Is this an en-passent capture?
 
 				// Other side left in check?
 				I v&16)
@@ -51,7 +43,7 @@ D(e) {
 
 				// Hit a piece or non-slider?
 				// Also check for special cases of double initial pawn move or castling.
-				I (v-1 || m&8 && m<128 | t-f-d) && *c-k-d*65536 K
+				I (v-1 || m&8 && m<128 | t-f-d) && *c-k-d*65536)break;
 			}
 		}
 	}
