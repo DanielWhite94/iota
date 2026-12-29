@@ -6,7 +6,7 @@
 char c[99],
      *T="AIKIDBL@A[@LBCBD3AERT3BD4C3"; // Step list indices (types 0-4 and 7), overlapping board setup data (from 5), then step lists (subtract '3'=51).
 
-B[137], E, S, X, Y, i;
+B[137], E, S, i;
 
 D(x, y, p, e) {
 	int f=128,t, j, d, m, v, b
@@ -40,10 +40,9 @@ D(x, y, p, e) {
 				S^=96
 
 				// Looking to make a move? (if our own move, make sure does not leave us in check)
-				I x-9 ? t==y & f==x : D(8,0,0,9))
-					R X=f,Y=t,
-					E= m>>7 ? f+t>>1 : 9, // Set ep-target square if double pawn move.
-					B[t]-m&7; // Indicate if promotion has occured.
+				I x-998 ? t==y & f==x : D(8,0,0,9) &&
+					printf("bestmove %c%i%c%i%c\n", f%16+97, f/16+1, t%16+97, t/16+1, B[t]-m&7?98:9))
+					R E= m>>7 ? f+t>>1 : 9; // Set ep-target square if double pawn move.
 
 				// Undo move.
 				B[b]=15|S; // If en-passent capture, replace victim pawn.
@@ -64,9 +63,6 @@ main() {
 	F ;~scanf("%s",c);fflush(i=0)) { // Loop, grabbing one word at a time and flushing output.
 		I *c+c[3]==117) puts("id name i\nid author D\nuciok") // Reply to 'uci', but not 'ucinewgame'.
 		I c[1]==115) puts("readyok") // Reply to 'isready', but not 'infinite'.
-		I *c-c[2]==103) // Go command (but not a move like g1f3). Make a move and print it.
-			i=D(9, 0, 0, E),
-			printf("bestmove %c%i%c%i%c\n", X%16+97, X/16+1, Y%16+97, Y/16+1, i?98:9)
 		I *c==112) { // Position command.
 			F S=32;i<8;B[i+++96]=207) // Reset board to start position.
 				B[i]=(B[i+112]=T[i+5])-S, // Pieces.
