@@ -22,7 +22,7 @@ D(e) {
 					m*= *c>>16==t+d || v<2 && m%8>4 | m>63 & t-f==d)
 
 				// Make move.
-				A]= m%4 | t/256%7 ? m%64 : c[1]%7^m, // Promotion?
+				A]= m%4 | t/50%9 ? m%64 : c[1]%7^m, // Promotion?
 				B[f]=B[b]=1, // If en-passent capture, remove victim pawn.
 				S^=48,
 				k=f|t<<16,
@@ -50,5 +50,5 @@ main() {
 				puts("id name i\nid author D\nuciok"), // Reply to 'uci'.
 			fflush(*c=0)) // Flush output.
 		if(*c>18e8) F E=64;E--;) // Reset board to start position on 'startpos'.
-			B[E+E/8*248+'1a']= E+16&32 ? 1 : (E/8%7 ? 100 : "'\"%&+%\"'"[E%56])-(S=~E&16);
+			B[E+E/8*248+'1a']= E/16%3 ? 1 : "'\"%&+%\"'d"[E/8%7 ? 8 : E%8]-(S=~E&16);
 }
