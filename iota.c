@@ -16,7 +16,8 @@ D(x, y, p, e) {
 		F j=T[(m=B[f])&7]-35,d=0;d<0 || (d=T[j++]-35);d=-d) { // Loop over move steps for this piece.
 			F t=f;m&S;) { // Loop over destination squares in this direction.
 				// Illegal square or friendly capture?
-				I (t+=d)&(b=136) | (v=B[t])&S K
+				t+=d
+				I t&(b=136) || (v=B[t])&S K
 
 				// Special pawn logic.
 				I m%8==2)	{
