@@ -9,9 +9,9 @@ char c[99],
 B[137], E, S, X, Y, i;
 
 D(x, y, p, e) {
-	int f=0,t, j, d, m, v, b
-	F ;f<128;++f) { // Loop over squares looking for pieces.
-		F j=T[(m=B[f])&7]-51,d=0;d<0 || (d=T[j++]-51);d=-d) { // Loop over move steps for this piece.
+	int f=128,t, j, d, m, v, b
+	F ;f--;) { // Loop over squares looking for pieces.
+		F j=T[(m=B[f])&7]-51,d=0;d=d>0 ? -d : T[j++]-51;) { // Loop over move steps for this piece.
 			F t=f;m&S;) { // Loop over destination squares in this direction.
 				// Illegal square or friendly capture?
 				t+=d
@@ -27,24 +27,23 @@ D(x, y, p, e) {
 				}
 
 				// Other side left in check?
-				I x==8 && v&16)
+				I x==8 & v/16)
 					R 0;
 
 				// Make move.
 				B[t]=m%128;
 				B[f]=B[b]=0 // If en-passent capture, remove victim pawn.
-				I m%8>6 & (t<8 | t>103))
-					B[t]=p%14|S; // Promotion.
-				S^=96
+				I m%8>6 & t%112<8)
+					B[t]=p%14|S // Promotion.
 				I m&16 && t-f-d)
-					B[f+t>>1]=B[i=t+(d*3-1)/2],B[i]=0 // If castling also move rook.
+					B[f+t>>1]=2|S,B[t+d-(d<0)]=0; // If castling also move rook.
+				S^=96
 
 				// Looking to make a move? (if our own move, make sure does not leave us in check)
-				I t==y & f==x | (x==9 && D(8,0,0,9))) {
-					X=f,Y=t;
-					E= m%8>6&t!=f+d ? f+t>>1 : 9; // Set ep-target square if double pawn move.
-					R B[t]-m&7; // Indicate if promotion has occured.
-				}
+				I x-9 ? t==y & f==x : D(8,0,0,9))
+					R X=f,Y=t,
+					E= m>>7 ? f+t>>1 : 9, // Set ep-target square if double pawn move.
+					B[t]-m&7; // Indicate if promotion has occured.
 
 				// Undo move.
 				B[b]=15|S; // If en-passent capture, replace victim pawn.
@@ -54,7 +53,7 @@ D(x, y, p, e) {
 
 				// Hit a piece or non-slider?
 				// Also check for special cases of double initial pawn move or castling.
-				I (v | m&8) && (~m&16 | f-x | t+d-y) && (m<128 | t^f^48) K
+				I (v | m&8) && (f-x | t+d-y) && (m<128 | t^f^48) K
 			}
 		}
 	}
