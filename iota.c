@@ -34,7 +34,7 @@ D(e) {
 				A]= ~m%8 | t/256%7 ? m%128 : c[1]%13|S; // Promotion?
 				B[f]=B[b]=1 // If en-passent capture, remove victim pawn.
 				I m&16 && t-f-d)
-					A-d]=3|S,A+d-(d<0)]=1; // If castling also move rook.
+					A-d]=3|S,A+d-!~d]=1; // If castling also move rook.
 				S^=96;
 				k=f|t<<16
 
