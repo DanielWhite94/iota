@@ -19,9 +19,8 @@ D(x, y, p, e) {
 
 				// Special pawn logic.
 				I m%8>6)	{
-					I d>0 ^ S==32 | // Bad direction?
-					   (!v & d%2 & t!=e) | // Diagonal without capture?
-					   !(d%2 | !v) // Straight with capture?
+					I d>0 ^ S<33 | // Bad direction?
+					   (d%2 ? !v & t!=e : v) // Diagonal without capture, or straight with?
 						K
 
 					I t==e) b=t^16; // Is this an en-passent capture?
@@ -55,7 +54,7 @@ D(x, y, p, e) {
 
 				// Hit a piece or non-slider?
 				// Also check for special cases of double initial pawn move or castling.
-				I (v | m&8) && (~m&16 | f-x | t+d-y) && (~m&128 | t-f-d | d%2) K
+				I (v | m&8) && (~m&16 | f-x | t+d-y) && (m<128 | t^f^48) K
 			}
 		}
 	}
