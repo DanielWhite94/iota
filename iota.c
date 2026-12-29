@@ -7,7 +7,7 @@
 c[9], // Input word, four characters per int, so a move such as e2e4 is one int.
 *T=L"AIIKDCL@BY@LCĳĲĴ3ıĵȲȴ3ĲĴ4ĳ3", // Step list indices (types 0-4 and 7), overlapping board setup data (from 5), then step lists (subtract 51).
 B[99999], // Indexed by the text of a square: file+rank*256. Off-board is 0 and empty is 1.
-E, S, G, i;
+E, S, G;
 
 D(e) {
 	int f=2e4,t, j, d=0, m, v, b, k
@@ -62,8 +62,8 @@ main() {
 	F ;~scanf("%s",c);fflush(*c=0)) { // Loop, grabbing one word at a time and flushing output.
 		I *c=='icu') puts("id name i\nid author D\nuciok") // Reply to 'uci'.
 		I *c=='ersi') puts("readyok") // Reply to 'isready'.
-		F i=64;*c>18e8&&i--;) // Reset board to start position on 'startpos'.
-			E=B[i+i/8*248+12641]= i<8 ? T[i+5]-(S=32) : i<16 ? 175 : i<48 ? 1 : i<56 ? 207 : T[i-51];
+		I *c>18e8) for(E=64;E--;) // Reset board to start position on 'startpos'.
+			B[E+E/8*248+12641]= E+16&32 ? 1 : (E/8%7 ? 207 : T[E%56+5])-(S=~E&32);
 		D(E); // Try every word as a move.
 	}
 }
