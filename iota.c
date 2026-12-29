@@ -21,7 +21,7 @@ D(x, y, e) {
 				// Special pawn logic.
 				I m%8>6)	{
 					I d>0 ^ S<33 | // Bad direction?
-					   (d%2 ? !v & t!=e : v) // Diagonal without capture, or straight with?
+					   !(v | t==e) ^ ~d&1 // Diagonal without capture, or straight with?
 						K
 
 					I t==e) b=t^16; // Is this an en-passent capture?
