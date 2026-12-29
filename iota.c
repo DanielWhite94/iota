@@ -28,7 +28,7 @@ D(x, y, e) {
 				}
 
 				// Other side left in check?
-				I x==8 & v/16)
+				I v&16)
 					R 0;
 
 				// Make move.
