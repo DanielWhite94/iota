@@ -35,7 +35,7 @@ D(x, y, e) {
 				B[t]= m%8>6 & t%112<8 ? c[4]%14|S : m%128; // Promotion?
 				B[f]=B[b]=0 // If en-passent capture, remove victim pawn.
 				I m&16 && t-f-d)
-					B[f+t>>1]=2|S,B[t+d-(d<0)]=0; // If castling also move rook.
+					B[t-d]=2|S,B[t+d^d<0]=0; // If castling also move rook.
 				S^=96
 
 				// Looking to make a move? (if our own move, make sure does not leave us in check)
