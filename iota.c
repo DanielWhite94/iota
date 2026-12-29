@@ -5,14 +5,14 @@
 #define R return
 
 c[9], // Input word, four characters per int, so a move such as e2e4 is one int.
-*T=L"AIIKDCL@BY@LCĳĲĴ3ıĵȲȴ3ĲĴ4ĳ3", // Step list indices (types 0-4 and 7), overlapping board setup data (from 5), then step lists (subtract 51).
+*T=L"A??DGCL@BY@LC3Ĳıĳ23Ĳ2İĴȱȳ2", // Step list indices (types 0-4 and 7), overlapping board setup data (from 5), then step lists (subtract 50).
 B[99999], // Indexed by the text of a square: file+rank*256. Off-board is 0 and empty is 1.
 E, S, G;
 
 D(e) {
 	int f=2e4,t, j, d=0, m, v, b, k
 	F ;--f;) { // Loop over squares looking for pieces.
-		F j=T[(m=B[f])&7]-51;d=d>0 ? -d : T[j++]-51;) { // Loop over move steps for this piece.
+		F j=T[(m=B[f])&7]-50;d=d>0 ? -d : T[j++]-50;) { // Loop over move steps for this piece.
 			F t=f;m&S;) { // Loop over destination squares in this direction.
 				// Illegal square or friendly capture?
 				I b=!(v=A+=d]) || v&S K
