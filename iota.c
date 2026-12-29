@@ -18,8 +18,9 @@ D(e) {
 					d+(v == (b= m%4 | t-e ? 1 : G)));
 
 					// Stop (by clearing the colour bits of m) if we hit a piece or are a non-slider,
-					// but also check for special cases of castling or double initial pawn move.
-					m*= *c>>16==t+d || v<2 && m%8>4 | m>63 & t-f==d)
+					// except for an unmoved pawn's first step. When reading a move everything may
+					// slide, to allow castling, as we only accept the move which was sent.
+					m*= (m%8>4 | t%770<m | *c>3e4)/v)
 
 				// Make move.
 				A]= m%4 | t/50%9 ? m%64 : c[1]%7^m, // Promotion?
