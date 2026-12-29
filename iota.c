@@ -1,3 +1,4 @@
+#define A B[i+
 #define F ;for(
 #define I ;if(
 #define K )break;
@@ -63,12 +64,12 @@ main() {
 	F ;~scanf("%s",c);fflush(i=0)) { // Loop, grabbing one word at a time and flushing output.
 		I *c+c[3]==117) puts("id name i\nid author D\nuciok") // Reply to 'uci', but not 'ucinewgame'.
 		I c[1]==115) puts("readyok") // Reply to 'isready', but not 'infinite'.
-		I *c==112) { // Position command.
-			F S=32;i<8;B[i+++96]=207) // Reset board to start position.
-				B[i]=(B[i+112]=T[i+5])-S, // Pieces.
-				B[i+S]=B[i+48]=B[i+64]=B[i+80]=0, // Empty rows.
-				B[i+16]=E=175; // White pawns.
-		}
+		F ;*c>111&i<8;++i) // Position command: reset board to start position.
+			S=32,
+			B[i]=(A 112]=T[i+5])-S, // Pieces.
+			A S]=A 48]=A 64]=A 80]=0, // Empty rows.
+			A 16]=E=175, // White pawns.
+			A 96]=207; // Black pawns.
 		D(*c+c[1]*16-881, c[2]+c[3]*16-881, c[4], E); // Try every word as a move.
 	}
 }
