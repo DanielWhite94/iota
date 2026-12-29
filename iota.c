@@ -41,7 +41,7 @@ D(e) {
 				// Looking to make a move? (if our own move, make sure does not leave us in check)
 				I *c-'og' ? *c==k : e && D(0) &&
 					printf("bestmove %.4s%c\n", &k, A]-m&7?98:9))
-					R G=t,E= m>>7 ? f+t>>1 : 9; // Set ep-target square if double pawn move.
+					R G=t,E= f+t>>m/128; // Set ep-target square if double pawn move.
 
 				// Undo move.
 				B[b]=15|S; // If en-passent capture, replace victim pawn.
