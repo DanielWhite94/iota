@@ -47,11 +47,11 @@ even an opponent moving at random.
 ## What counts as size/source code?
 It's all arbitrary really isn't it? But here's my take.
 
-Size is measured in characters of source, so it matters what may be left out of
-it. A compiler flag may say *how* to read the source, but not *what the program
-is*. For example passing code or data in via `-D` or `-include` is not allowed,
-as this simply moves part of the program onto the command line. Nor is linking
-with anything beyond the standard C library.
+Size is measured in bytes of source, so it matters what may be left out of it. A
+compiler flag may say *how* to read the source, but not *what the program is*.
+For example passing code or data in via `-D` or `-include` is not allowed, as
+this simply moves part of the program onto the command line. Nor is linking with
+anything beyond the standard C library.
 
 More precisely, iota must build with a mainstream compiler, using at most a flag
 to select the C standard, plus optimisation and warning flags which are not
