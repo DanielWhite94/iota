@@ -51,7 +51,7 @@ D(e) {
 
 				// Hit a piece or non-slider?
 				// Also check for special cases of double initial pawn move or castling.
-				I (v-1 | m&8) * (m<128 | t^f^256) && *c-k-d*65536 K
+				I (v-1 || m&8 && m<128 | t-f-d) && *c-k-d*65536 K
 			}
 		}
 	}
