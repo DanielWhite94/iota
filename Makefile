@@ -3,4 +3,4 @@ all:
 $(OBJS):
 
 size:
-	@gcc -fpreprocessed -dN -P -E iota.c | tr '\n' ' ' | sed 's/[ \t]//g' | wc -c
+	@gcc -fpreprocessed -dD -P -E iota.c | tr '\n' ' ' | sed 's/[ \t]//g' | wc -c
