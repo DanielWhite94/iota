@@ -58,6 +58,16 @@ to select the C standard, plus optimisation and warning flags which are not
 needed for correctness. A plain `gcc iota.c` is enough for gcc 13. Compilers
 which reject older C by default need `-std=gnu89`.
 
+## Size over time
+`make size` strips comments and unneeded whitespace, and prints what is left.
+These milestones are all measured that way:
+
+- 5 Feb 2015: 1204 bytes, the first version to handle every kind of move
+- 20 Mar 2015: 1045 bytes, after six weeks of small savings
+- 29 Dec 2026: 799 bytes, by treating moves as 4 characters of text
+- 29 Dec 2026: 681 bytes, with new piece codes and a new step table
+- 29 Dec 2026: 655 bytes, after many smaller savings
+
 ## How fast must it be?
 iota must always reply, with a limit on how long that can take, rather than
 merely being very likely to. It must also be quick enough in practice to finish
