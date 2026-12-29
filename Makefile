@@ -1,5 +1,5 @@
 all:
-	gcc iota.c -o iota -Wall -O3
+	gcc iota.c -o iota -Wall -O3 -no-pie
 $(OBJS):
 
 size:
