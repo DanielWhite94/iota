@@ -11,12 +11,14 @@ G, // Where the last move landed, so the victim if en passant.
 H; // All pieces captured while testing for check, combined.
 
 D(e) {
-	// Each step character is the step modulo 545, and has bit n set if piece type n can use it.
-	int f, t, *j=L"x뾛㲜ⶴⶶՀ䝃فك", d=0, m, v, b, k;
-	for(;d=d>0 ? -d : *++j%545;) // Loop over move steps, in both directions.
-		for(f=2e4;--f/d;) // Loop over squares looking for pieces, stopping before f+d is negative.
+	int f, t, d, m, v, b, k, i=9e5;
+	for(;--i>7e5;) // Loop over squares and steps at once, looking for pieces.
 			// Loop over destination squares in this direction, until off-board or friendly capture.
-			for(m=B[t=f];*j>>m%8 & (m & -(v=B[t+=d]) & S && 5&m | // Pawns also need:
+			// i%56 gives d each of the 16 steps, and others which are no use. d*d%166%7 is then 0 for
+			// diagonal steps, 1 along a rank, 6 along a file and 3 for knights. The others which
+			// could stay on the board give 2 or 4. The letter there has bit n set if piece type n
+			// can use the step.
+			for(d=i%56*853%1109-595, m=B[t=f=i/56];"��@ �"[d*d%166%7]>>m%8 & (m & -(v=B[t+=d]) & S && 5&m | // Pawns also need:
 					// Diagonal with capture, or straight without? The right side is 0 for diagonal
 					// steps, 1 for straight ones, and more than 1 for steps in the wrong direction.
 					// (255, 256 and 257 are 40, 41 and 42 modulo 43. These have bit 32 but not 16,
@@ -60,5 +62,5 @@ main() {
 				puts("id name i\nid author D\nuciok"), // Reply to 'uci'.
 			fflush(*c=0)) // Flush output.
 		if(*c>18e8) for(E=64;E--;) // Reset board to start position on 'startpos'.
-			B[E+E/8*248+'1a']= E/16%3 ? 1 : "#&%',%&#b"[E/8%7 ? 8 : E%8]-(S=~E&16);
+			B[E+E/8*248+'1a']= E/16%3 ? 1 : "#&%',%&b"[E/8%7 ? 7 : E%7]-(S=~E&16);
 }
