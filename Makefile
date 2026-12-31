@@ -8,3 +8,9 @@ iota.min.c: iota.c
 
 size: iota.min.c
 	@wc -c < iota.min.c
+
+# Make a QR code holding iota as an executable (see README.md).
+qr:
+	@$(MAKE) --no-print-directory -C qr
+
+.PHONY: all size qr

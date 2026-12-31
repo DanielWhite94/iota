@@ -67,6 +67,7 @@ These milestones are all measured that way:
 - 29 Dec 2026: 799 bytes, by treating moves as 4 characters of text
 - 29 Dec 2026: 681 bytes, with new piece codes and a new step table
 - 29 Dec 2026: 655 bytes, after many smaller savings
+- 30 Dec 2026: 642 bytes, with a formula in place of the step table
 
 ## How fast must it be?
 iota must always reply, with a limit on how long that can take, rather than
@@ -76,3 +77,29 @@ a full game at an ordinary time control on ordinary hardware.
 So a brute force approach which takes years per move is not allowed, even though
 it would get there eventually. Nor is one which guesses at random until it finds
 a legal move, unless it has a guaranteed fallback.
+
+## iota in a QR code
+A QR code can hold at most 2953 bytes, which is enough for a complete chess
+program: not a link to one, but the executable itself. Fitting the best engine
+you can into a single code is a fun challenge. See
+[pawnprint](https://github.com/DanielWhite94/pawnprint) for one which uses all
+of that space and actually tries to win.
+
+iota needs less than half of it. `make qr` builds iota as a Linux x86-64
+executable which needs no other files, not even a C library, and writes its QR
+code to `qr/iota.png`. This needs `qrencode` and `zbarimg`, the latter to check
+that the code reads back correctly. To turn the picture into an engine again:
+
+    zbarimg -q --raw -Sbinary qr/iota.png > engine
+    chmod +x engine
+
+Many phone apps expect a QR code to hold text, and so may damage the program.
+
+The executable is compiled from the same `iota.c`. The other files in `qr/`
+only replace the C library and the usual executable header. They are not needed
+to build iota normally, so are not counted in its size, which is still measured
+in bytes of source.
+
+Here is the whole engine:
+
+![iota as a QR code](qr/iota.png)
